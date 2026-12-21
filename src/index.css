@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-primary: #FAF5F0;
+  --bg-surface: #FFFDF9;
+  --bg-elevated: #F4ECE4;
+  --accent-blush: #DFA6B6;
+  --accent-rose: #C9879B;
+  --accent-soft: #F2DDE4;
+  --text-primary: #292526;
+  --text-secondary: #77706F;
+  --text-muted: #9E9593;
+  --border-subtle: #E9DDD8;
+  --border-strong: #D8C7C0;
+  --glow-pink: rgba(223, 166, 182, 0.28);
+  --glow-cream: rgba(255, 253, 249, 0.85);
+}
+
+.dark {
+  --bg-primary: #191819;
+  --bg-surface: #252323;
+  --bg-elevated: #2D2A2B;
+  --accent-blush: #DFA6B6;
+  --accent-rose: #C9879B;
+  --accent-soft: rgba(223, 166, 182, 0.14);
+  --text-primary: #F4EDE9;
+  --text-secondary: #A49B9B;
+  --text-muted: #7C7475;
+  --border-subtle: #353031;
+  --border-strong: #4A4244;
+  --glow-pink: rgba(223, 166, 182, 0.16);
+  --glow-cream: rgba(201, 135, 155, 0.12);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+}
+
+.font-sans-body {
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.font-mono-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Subtle editorial paper grain overlay */
+.grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.55'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+/* Custom hairline & editorial glass */
+.editorial-surface {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.35s ease, background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.editorial-surface:hover {
+  border-color: var(--border-strong);
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--accent-rose);
+  outline-offset: 3px;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-rose);
+}
+
+/* Slow orbital drift for ambient mesh */
+@keyframes meshFloatSlow {
+  0%,
+  100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate3d(24px, -18px, 0px) scale(1.04);
+  }
+  66% {
+    transform: translate3d(-18px, 20px, 0px) scale(0.97);
+  }
+}
+
+.animate-mesh-slow {
+  animation: meshFloatSlow 22s ease-in-out infinite;
+}
+
+.animate-mesh-slow-reverse {
+  animation: meshFloatSlow 28s ease-in-out infinite reverse;
+}
